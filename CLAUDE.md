@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-t27duck.com — Tony Drake's personal site and blog. Rails 8.1 on Ruby 4.0, SQLite, importmap + Hotwire, Propshaft assets, deployed to a single server with Kamal. No Action Mailer, Action Cable, or Action Mailbox (they're commented out in `config/application.rb`).
+t27duck.com — Tony Drake's personal site and blog. Rails 8.1 on Ruby 4.1, SQLite, importmap + Hotwire, Propshaft assets, deployed to a single server with Kamal. No Action Mailer, Action Cable, or Action Mailbox (they're commented out in `config/application.rb`).
 
 ## Commands
 
@@ -44,8 +44,6 @@ Setting the password is a console operation — `User.create!(username: "admin",
 **Old migrations are historical records, not a replayable path — don't "fix" them.** `db/schema.rb` is the source of truth for creating a database; `db:prepare` loads it for a new one and only runs pending migrations on an existing one. Several migrations can no longer run: the three markdown-conversion ones (`convert_project_descriptions_to_html`, `move_page_content_to_action_text`, `move_post_content_to_action_text`) call `Commonmarker`, which is no longer bundled, and `20241223182145_migrate_talks_to_posts.rb` calls `Talk.all` whose model was deleted by the very next migration. All of them have already run in production.
 
 `app/views/layouts/action_text/contents/_content.html.erb` overrides the wrapper to `class="lexxy-content"` (the gem default is `trix-content`, which Lexxy's CSS doesn't match) and hangs the `syntax-highlight` Stimulus controller off it — Lexxy bundles Prism but only auto-highlights inside the editor. `config/initializers/action_text.rb` adds `<s>`/`<u>` and `target`/`rel` to the sanitizer allowlist, which neither Rails nor Lexxy includes; it has to use `ActiveSupport.on_load(:action_text_content)` because Lexxy's engine *assigns* those lists rather than appending. Code blocks are `<pre data-language="x">` with `<br>` line breaks; Lexical reads the language from `data-language` only. Embedded images are real Action Text attachments rendered through `app/views/active_storage/blobs/_blob.html.erb`, which only emits a `<figcaption>` when there's an explicit caption or the file isn't previewable. The `lexxy` gem is pinned exactly because it is pre-1.0 and monkey-patches Action Text's form helpers — `test/system/admin/pages_test.rb` and `posts_test.rb` guard that.
-
-**ReActionView is on.** `config.intercept_erb = true` means `.html.erb` templates compile through `Herb::Engine`, not stock ERB.
 
 **Helpers are not globally included.** `config.action_controller.include_all_helpers = false` and generators are configured with `g.helper = false`, so `app/helpers` holds only `ApplicationHelper` (available everywhere via ApplicationController); per-controller helpers would need explicit inclusion.
 

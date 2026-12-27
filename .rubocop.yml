@@ -14,7 +14,7 @@ Rails/UnknownEnv:
     - test
 
 AllCops:
-  TargetRubyVersion: 4.0
+  TargetRubyVersion: 4.1
   # This configuration should be kept in sync with `config/bootsnap.rb`
   StringLiteralsFrozenByDefault: true
   # Auto-enable all new pending cops between releases

@@ -1,6 +1,6 @@
 # t27duck.com
 
-Source for [t27duck.com](https://t27duck.com), Tony Drake's personal site and blog. It runs on Rails 8.1, Ruby 4.0, and SQLite, and deploys with Kamal.
+Source for [t27duck.com](https://t27duck.com), Tony Drake's personal site and blog. It runs on Rails 8.1, Ruby 4.1, and SQLite, and deploys with Kamal.
 
 ## Development
 

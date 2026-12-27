@@ -90,4 +90,3 @@ end
 
 gem "kaminari"
 gem "lexxy", "1.0.4"
-gem "reactionview"
