@@ -44,7 +44,32 @@ class Post < ApplicationRecord
     tags.map(&:name).join(",")
   end
 
+  # The whole post as a Markdown document, mirroring posts/show.html.erb.
+  # attachment_links needs a rendering context, so only pass it from a controller.
+  def to_markdown(attachment_links: false)
+    [
+      # Titles can hold inline HTML; summaries are plain text.
+      "# #{ActionText::Content.new(title).to_markdown}",
+      markdown_dateline,
+      ActionText::MarkdownConversion.escape_markdown_text(summary.to_s),
+      talk? ? "[Watch on YouTube](#{video_url})" : content.to_markdown(attachment_links: attachment_links),
+      markdown_tags
+    ].compact_blank.join("\n\n") << "\n"
+  end
+
   def to_param
     "#{id}-#{title}".parameterize
+  end
+
+  private
+
+  def markdown_dateline
+    return if talk?
+
+    publish ? published_at.strftime("Published %B %-d, %Y") : "Not published"
+  end
+
+  def markdown_tags
+    "Tagged #{tags.map(&:name).join(', ')}" if tags.any?
   end
 end

@@ -35,6 +35,9 @@
     <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
     <%= auto_discovery_link_tag(:rss, posts_url(format: :xml), { title: "t27duck.com blog posts feed" }) %>
+    <% if @markdown_url %>
+      <%= tag.link rel: "alternate", type: "text/markdown", href: @markdown_url %>
+    <% end %>
 
     <% if ENV["GA_TAG_ID"] %>
     <!-- Global site tag (gtag.js) - Google Analytics -->

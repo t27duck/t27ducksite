@@ -99,4 +99,34 @@ class PostTest < ActiveSupport::TestCase
     assert_includes tag_names, "tag1", "Post missing tag1 tag"
     assert_includes tag_names, "tag-2", "Post missing tag-2 tag"
   end
+
+  test "#to_markdown renders the whole post" do
+    assert_equal <<~MARKDOWN, @post.to_markdown
+      # Post 1
+
+      Published June 1, 2016
+
+      Summary 1
+
+      Content 1
+
+      Tagged one
+    MARKDOWN
+  end
+
+  test "#to_markdown links to a talk's video" do
+    markdown = posts(:three).to_markdown
+
+    assert_includes markdown, "[Watch on YouTube](https://www.youtube.com/watch?v=dQw4w9WgXcQ)"
+    assert_not_includes markdown, "Published"
+  end
+
+  test "#to_markdown drops title markup and escapes the summary" do
+    @post.title = "Use <strike>this</strike> that"
+    @post.summary = "All *about* it"
+    markdown = @post.to_markdown
+
+    assert_includes markdown, "# Use this that\n"
+    assert_includes markdown, "All \\*about\\* it"
+  end
 end

@@ -17,5 +17,11 @@ class PostsController < ApplicationController
     @page_title       = @post.title
     @page_description = @post.summary
     @page_type        = "article"
+    @markdown_url     = post_url(@post, format: :md)
+
+    respond_to do |format|
+      format.html
+      format.md { render markdown: @post.to_markdown(attachment_links: true) }
+    end
   end
 end
